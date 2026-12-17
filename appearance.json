@@ -1,9 +1,9 @@
 {
-  "headingEn": "editorial",
-  "bodyEn": "classic-sans",
-  "headingZh": "editorial",
-  "bodyZh": "classic-sans",
-  "bodySize": 15,
-  "headingScale": 100,
-  "lineHeight": 1.65
+  "headingEn": "times",
+  "bodyEn": "times",
+  "headingZh": "song",
+  "bodyZh": "song",
+  "bodySize": 14,
+  "headingScale": 90,
+  "lineHeight": 1.55
 }
