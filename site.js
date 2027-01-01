@@ -7,10 +7,10 @@ let fromV2=new URLSearchParams(location.search).get('from')==='v2';
 if(!fromV2&&document.referrer){try{const ref=new URL(document.referrer);fromV2=ref.origin===v2Home.origin&&(ref.pathname===v2Home.pathname||ref.pathname===v2Home.pathname+'index.html');}catch{}}
 const homeHref=fromV2?v2Home.href:'#home';
 const legacySource=/\/zh\/(?:index\.html)?$/.test(location.pathname)?'zh':/\/en\/(?:index\.html)?$/.test(location.pathname)?'en':'root';
-const pressUrl=new URL('v2/press/',siteRoot);
-if(!fromV2)pressUrl.searchParams.set('from',legacySource);
-function sectionHref(key){return key==='press'?pressUrl.href:'#'+key;}
-function redirectOldPress(){if(location.hash==='#press'){location.replace(pressUrl.href);return true}return false;}
+const upgradedUrls={press:new URL('v2/press/',siteRoot),archive:new URL('v2/archive/',siteRoot)};
+if(!fromV2)for(const url of Object.values(upgradedUrls))url.searchParams.set('from',legacySource);
+function sectionHref(key){return Object.hasOwn(upgradedUrls,key)?upgradedUrls[key].href:'#'+key;}
+function redirectOldPress(){const key=location.hash.slice(1);if(Object.hasOwn(upgradedUrls,key)){location.replace(upgradedUrls[key].href);return true}return false;}
 
 function languageHref(code){const u=new URL(code+'/',siteRoot);if(fromV2)u.searchParams.set('from','v2');u.hash=location.hash;return u.href;}
 document.querySelector('header .brand').href=homeHref;
