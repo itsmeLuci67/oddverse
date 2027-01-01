@@ -7,7 +7,7 @@ let fromV2=new URLSearchParams(location.search).get('from')==='v2';
 if(!fromV2&&document.referrer){try{const ref=new URL(document.referrer);fromV2=ref.origin===v2Home.origin&&(ref.pathname===v2Home.pathname||ref.pathname===v2Home.pathname+'index.html');}catch{}}
 const homeHref=fromV2?v2Home.href:'#home';
 const legacySource=/\/zh\/(?:index\.html)?$/.test(location.pathname)?'zh':/\/en\/(?:index\.html)?$/.test(location.pathname)?'en':'root';
-const upgradedUrls={press:new URL('v2/press/',siteRoot),archive:new URL('v2/archive/',siteRoot)};
+const upgradedUrls={press:new URL('v2/press/',siteRoot),archive:new URL('v2/archive/',siteRoot),studio:new URL('v2/studio/',siteRoot)};
 if(!fromV2)for(const url of Object.values(upgradedUrls))url.searchParams.set('from',legacySource);
 function sectionHref(key){return Object.hasOwn(upgradedUrls,key)?upgradedUrls[key].href:'#'+key;}
 function redirectOldPress(){const key=location.hash.slice(1);if(Object.hasOwn(upgradedUrls,key)){location.replace(upgradedUrls[key].href);return true}return false;}
